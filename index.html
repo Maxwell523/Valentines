@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ff4d6d,#ffb3c6);
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+}
+
+.flowers{
+position:absolute;
+inset:0;
+background-image:
+radial-gradient(circle at 10% 20%, rgba(255,255,255,0.3) 0 40px, transparent 41px),
+radial-gradient(circle at 80% 30%, rgba(255,255,255,0.25) 0 35px, transparent 36px),
+radial-gradient(circle at 30% 80%, rgba(255,255,255,0.2) 0 45px, transparent 46px);
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+from{background-position:0 0}
+to{background-position:200px 400px}
+}
+
+.card{
+position:relative;
+background:rgba(255,255,255,0.92);
+padding:30px 25px 40px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+max-width:340px;
+width:90%;
+z-index:2;
+}
+
+h1{color:#e63946;margin-bottom:10px}
+p{color:#555;margin-bottom:20px}
+
+.buttons{
+position:relative;
+height:120px;
+margin-top:15px;
+}
+
+button{
+border:none;
+padding:14px 28px;
+font-size:16px;
+border-radius:30px;
+cursor:pointer;
+position:absolute;
+transition:transform .2s;
+}
+
+#yes{
+background:#e63946;
+color:white;
+left:50%;
+transform:translateX(-50%);
+}
+
+#yes:hover{
+transform:translateX(-50%) scale(1.1);
+}
+
+#no{
+background:#adb5bd;
+color:#333;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:24px;
+animation:rise 6s infinite;
+opacity:.8;
+}
+
+@keyframes rise{
+0%{transform:translateY(0);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="flowers"></div>
+
+<div class="card">
+<h1>Ella, will you be my Valentine? 💕</h1>
+<p>I promise love, laughs, and unlimited attention 😌</p>
+
+<div class="buttons">
+<button id="yes">Yes 💖</button>
+<button id="no">No 🙄</button>
+</div>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const buttons=document.querySelector(".buttons");
+
+function moveNoButton(){
+const maxX=buttons.clientWidth-noBtn.offsetWidth;
+const maxY=buttons.clientHeight-noBtn.offsetHeight;
+noBtn.style.left=Math.random()*maxX+"px";
+noBtn.style.top=Math.random()*maxY+"px";
+}
+
+noBtn.addEventListener("mouseover",moveNoButton);
+noBtn.addEventListener("click",moveNoButton);
+
+yesBtn.addEventListener("click",()=>{
+document.body.innerHTML=`
+<div style="
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#ff4d6d,#ffb3c6);
+color:white;
+text-align:center;
+padding:20px;
+">
+<h1>Yay!!! 💕🥰</h1>
+<p style="font-size:18px;">You just made my heart so happy 😍</p>
+
+<img src="me.jpg"
+style="margin-top:20px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.4);width:80%;max-width:300px;">
+
+<p style="margin-top:15px;">Us 🥹❤️</p>
+<p style="opacity:.9;font-size:14px;">Opening WhatsApp...</p>
+</div>
+`;
+
+setTimeout(()=>{
+window.location.assign(
+"https://wa.me/2348039201575?text=I%20said%20YES%20❤️🥰"
+);
+},1200);
+});
+
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.textContent="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
